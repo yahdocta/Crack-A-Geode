@@ -9,7 +9,7 @@ Gameplay first with greybox/placeholder visuals; art comes in M4.
 
 | Milestone | Branch | Scope | Tools | Status |
 |---|---|---|---|---|
-| **M0 Foundation** | `feature/core-framework` | Data persistence (ProfileStore vs custom — decide in grill), remotes module, config modules, big-number formatting (K/M/B/T/Qa…), HUD skeleton (Cash, ⛏️) | Code | In progress |
+| **M0 Foundation** | `feature/core-framework` | ProfileStore persistence, Remotes module, config modules, FormatNumber, snapshot+delta ClientData, leaderstats, debug cmds (`-data`); Fusion bubbly HUD + window registry (`-hud`) | Code | Done (merged ab372b4) |
 | **M1 Core loop** | `feature/world-greybox` | Hub, camps, 3-zone mine, gate walls; stud texture; greybox | Studio MCP | — |
 | | `feature/mine-skill-training` | Training node, node upgrades, walk speed scaling with Mine Skill, zone gate checks | Code | — |
 | | `feature/geode-mining` | Shared spawn points, 2-min respawn waves, click mining + chips, carry one geode, weight slowdown | Code + Studio | — |
@@ -25,7 +25,7 @@ Gameplay first with greybox/placeholder visuals; art comes in M4.
 | | `feature/ui-polish` | Poppy/bubbly UI pass, tweens, popups, SFX | Studio | — |
 
 ## Blockers
-- [ ] **Publish the place** (still local "Place1") — needed for DataStores (before M1 testing of saves).
+- [x] **Publish the place** — published as "Crack A Geode" (placeId 80824331054548).
 - [ ] **Game Settings → Security → Enable Studio Access to API Services** after publishing.
 - [ ] **Open Cloud API key** — needed for M3 products/passes and M4 asset uploads.
 - [ ] **Blender MCP** — install add-on + add server to Claude Code MCP config (before M4).
@@ -33,5 +33,9 @@ Gameplay first with greybox/placeholder visuals; art comes in M4.
 ## Session notes
 - Rojo: `~/.rokit/bin/rojo.exe serve` → Studio Rojo plugin, localhost:34872.
 - Workspace geometry lives in the place file, not git — describe Studio changes in merge notes.
-- Next step: run feature-workflow on `feature/core-framework`; first grill question is the data persistence
-  approach.
+- After cloning / changing `wally.toml`: `~/.rokit/bin/wally.exe install`.
+- Rojo serve can crash when branches are switched under it (files vanish) — just restart it.
+- Carry-forward from M0 reviews: the first slice that earns cash must also increment `Stats.TotalCashEarned`;
+  key collections (pedestals, crystals, inventories) by string IDs (Path segments are strings only);
+  `UITheme.PopupJitter` must be whole numbers; on phones an open window covers some side buttons.
+- Next step: run feature-workflow on `feature/world-greybox` (M1).
