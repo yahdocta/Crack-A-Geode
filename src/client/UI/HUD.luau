@@ -123,7 +123,7 @@ local function buildLoading(scope: Scope): Instance
 		Name = "Loading",
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.new(0.5, 0, 0, UITheme.ScreenPadding),
-		Size = UDim2.fromOffset(220, 48),
+		Size = UDim2.fromOffset(UITheme.LoadingBadgeSize.X, UITheme.LoadingBadgeSize.Y),
 		BackgroundColor3 = Color3.new(1, 1, 1),
 		Visible = scope:Computed(function(use)
 			return not use(ready)

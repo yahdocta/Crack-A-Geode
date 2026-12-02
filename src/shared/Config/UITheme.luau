@@ -93,9 +93,15 @@ return table.freeze({
 	SideButtonGap = 12,
 	SideButtonColumns = 4, -- one row under the counters
 	WindowSize = Vector2.new(620, 420),
+	WindowCornerRadius = UDim.new(0, 28),
+	WindowContentMargin = 20, -- gap between the window edge and its inner content panel
+	WindowContentPadding = 12, -- UIPadding inside the content panel
+	CloseButtonInset = 10, -- close X center sits this far in from the window's top-right corner
 	WindowTitleHeight = 56,
 	CloseButtonSize = 56,
 	BackdropTransparency = 0.55,
+	BackdropFadeTime = 0.2,
+	LoadingBadgeSize = Vector2.new(220, 48),
 	ComingSoonText = "Coming soon!",
 	LoadingText = "Loading...",
 
@@ -109,5 +115,9 @@ return table.freeze({
 	CountDuration = 0.6, -- seconds a counter takes to count to its new value
 	PopupRise = 70, -- reference pixels a "+X" popup floats up
 	PopupDuration = 1.1,
+	PopupFadeStart = 0.6, -- fraction of PopupDuration before the fade-out starts
+	PopupFadeFraction = 0.4, -- fraction of PopupDuration the fade-out takes
+	PopupOffset = 12, -- reference pixels between a counter's right edge and its popups
+	PopupJitter = Vector2.new(18, 10), -- max random +/- offset so rapid popups don't stack exactly
 	PopupTextSize = 34,
 })

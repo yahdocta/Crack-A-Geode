@@ -10,6 +10,7 @@
 -- With Icon + Text the icon fills the top and the label sits at the bottom; with only one of them it fills the button.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local Fusion = require(ReplicatedStorage:WaitForChild("Packages"):WaitForChild("Fusion"))
 local UITheme = require(ReplicatedStorage:WaitForChild("Shared").Config.UITheme)
@@ -51,6 +52,16 @@ local function BubbleButton(scope: Scope, props: Props): Instance
 		return 1
 	end)
 	local scale = scope:Spring(goalScale, UITheme.ButtonSpring.speed, UITheme.ButtonSpring.damping)
+
+	-- A press that ends anywhere (e.g. a touch sliding off the button) must release the squish.
+	table.insert(
+		scope,
+		UserInputService.InputEnded:Connect(function(input: InputObject)
+			if isPointer(input) then
+				pressed:set(false)
+			end
+		end)
+	)
 
 	local children: { Instance } = {
 		Style.corner(scope, props.Radius),
@@ -116,6 +127,7 @@ local function BubbleButton(scope: Scope, props: Props): Instance
 			pressed:set(false)
 		end,
 		[Fusion.OnEvent("Activated")] = function()
+			pressed:set(false)
 			props.OnActivated()
 		end,
 

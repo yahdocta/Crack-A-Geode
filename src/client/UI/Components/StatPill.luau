@@ -55,7 +55,11 @@ local function StatPill(scope: Scope, props: Props): Instance
 		local target = Fusion.peek(props.Amount)
 		local current = Fusion.peek(displayed)
 		if target == nil or current == nil then
+			-- Not loaded yet / first value: show instantly, no pop or popup.
 			animating = false
+			if target ~= nil then
+				toValue = target
+			end
 			displayed:set(target)
 			return
 		end
@@ -72,7 +76,7 @@ local function StatPill(scope: Scope, props: Props): Instance
 				popupLayer,
 				"+" .. FormatNumber.format(gained),
 				props.PopupColor or props.Color,
-				UDim2.new(1, 12, 0.5, 0)
+				UDim2.new(1, UITheme.PopupOffset, 0.5, 0)
 			)
 		end
 	end

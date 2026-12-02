@@ -14,7 +14,9 @@ local FloatingPopup = {}
 
 function FloatingPopup.spawn(parent: Instance, text: string, color: Color3, position: UDim2?)
 	local scope = Fusion.scoped(Fusion)
-	local start = position or UDim2.new(1, 12, 0.5, 0)
+	local jitter = UITheme.PopupJitter
+	local start = (position or UDim2.new(1, UITheme.PopupOffset, 0.5, 0))
+		+ UDim2.fromOffset(math.random(-jitter.X, jitter.X), math.random(-jitter.Y, jitter.Y))
 	local finish = start + UDim2.fromOffset(0, -UITheme.PopupRise)
 	local duration = UITheme.PopupDuration
 
@@ -31,7 +33,7 @@ function FloatingPopup.spawn(parent: Instance, text: string, color: Color3, posi
 		scope:Computed(function(use)
 			return if use(fading) then 1 else 0
 		end),
-		TweenInfo.new(duration * 0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+		TweenInfo.new(duration * UITheme.PopupFadeFraction, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 	)
 	local popScale = scope:Spring(
 		scope:Computed(function(use)
@@ -65,10 +67,10 @@ function FloatingPopup.spawn(parent: Instance, text: string, color: Color3, posi
 	label.Parent = parent
 
 	started:set(true)
-	task.delay(duration * 0.6, function()
+	task.delay(duration * UITheme.PopupFadeStart, function()
 		fading:set(true)
 	end)
-	task.delay(duration + 0.05, function()
+	task.delay(duration * math.max(1, UITheme.PopupFadeStart + UITheme.PopupFadeFraction) + 0.05, function()
 		Fusion.doCleanup(scope)
 	end)
 end

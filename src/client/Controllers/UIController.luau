@@ -9,6 +9,9 @@
 --       build = function(scope) return scope:New("ScrollingFrame")({ ... }) end,  -- content, built once
 --   })
 --
+-- `build` must NOT yield (no WaitForChild, remote invokes, task.wait...): it runs synchronously while the window
+-- is created. Load data elsewhere and bind it with Fusion state / ClientData.observe inside the content.
+--
 -- Registering an id again replaces that window (and its content). The HUD side buttons (UITheme.SideButtons)
 -- toggle the window with their id; ids without a registered window get a "Coming soon" placeholder.
 --
@@ -16,8 +19,10 @@
 --   UIController.OpenWindow          Fusion Value<string?> (read with peek/use; do not :set it directly)
 --   UIController.WindowChanged       Signal(id?) fired when the open window changes
 --
--- Esc, gamepad B, the window's X button and clicking the dimmed backdrop close the open window.
+-- Opening the Roblox menu (Esc), gamepad B, the window's X button and clicking the dimmed backdrop close the
+-- open window.
 
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
@@ -221,7 +226,7 @@ local function buildBackdropGui(scope: Scope, playerGui: Instance, screenSize: F
 					scope:Computed(function(use)
 						return if use(anyOpen) then UITheme.BackdropTransparency else 1
 					end),
-					TweenInfo.new(0.2)
+					TweenInfo.new(UITheme.BackdropFadeTime)
 				),
 				[Fusion.OnEvent("Activated")] = function()
 					UIController.close()
@@ -303,13 +308,22 @@ function UIController.start()
 		buildWindow(id)
 	end
 
-	UserInputService.InputBegan:Connect(function(input: InputObject)
-		if input.KeyCode == Enum.KeyCode.Escape or input.KeyCode == Enum.KeyCode.ButtonB then
-			if Fusion.peek(UIController.OpenWindow) ~= nil then
+	-- Esc belongs to the Roblox menu in live clients (InputBegan may never see it), so close on MenuOpened
+	-- instead; gamepad B (and Esc where it does arrive, e.g. Studio) close directly.
+	table.insert(
+		scope,
+		GuiService.MenuOpened:Connect(function()
+			UIController.close()
+		end)
+	)
+	table.insert(
+		scope,
+		UserInputService.InputBegan:Connect(function(input: InputObject)
+			if input.KeyCode == Enum.KeyCode.Escape or input.KeyCode == Enum.KeyCode.ButtonB then
 				UIController.close()
 			end
-		end
-	end)
+		end)
+	)
 end
 
 return UIController
