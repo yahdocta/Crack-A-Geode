@@ -6,6 +6,7 @@ local Controllers = script:WaitForChild("Controllers")
 local CONTROLLERS: { ModuleScript } = {
 	Controllers:WaitForChild("ClientData") :: ModuleScript, -- first: UI binds to it
 	Controllers:WaitForChild("ChatMessages") :: ModuleScript,
+	Controllers:WaitForChild("UIController") :: ModuleScript, -- HUD + windows (observes ClientData)
 }
 
 for _, moduleScript in CONTROLLERS do
