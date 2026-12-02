@@ -5,6 +5,12 @@ description: The required pipeline for every Crack A Geode feature or issue - gr
 
 # Feature workflow
 
+**Main Claude is the manager.** It grills the user, writes the split, and delegates every slice to agents. It does
+not write feature code itself. Every slice gets its own `implementer` agent and its own `reviewer` agent; one
+`merger` agent merges all approved slices into `dev` at the end. The manager relays review findings, tracks
+status in `docs/ROADMAP.md`, and reports to the user. Dependent slices run in order; a later slice branches off
+the earlier slice's approved branch so it can build on that code before the final merge.
+
 ## 1. Grill
 Before any code, interrogate the user about the feature: behavior, edge cases, numbers, UI, how it interacts with
 existing systems, what "done" looks like. Check `docs/GAME_DESIGN.md` first and don't re-ask settled decisions.

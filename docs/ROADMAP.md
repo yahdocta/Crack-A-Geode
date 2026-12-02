@@ -9,7 +9,7 @@ Gameplay first with greybox/placeholder visuals; art comes in M4.
 
 | Milestone | Branch | Scope | Tools | Status |
 |---|---|---|---|---|
-| **M0 Foundation** | `feature/core-framework` | Data persistence (ProfileStore vs custom — decide in grill), remotes module, config modules, big-number formatting (K/M/B/T/Qa…), HUD skeleton (Cash, ⛏️) | Code | Next |
+| **M0 Foundation** | `feature/core-framework` | Data persistence (ProfileStore vs custom — decide in grill), remotes module, config modules, big-number formatting (K/M/B/T/Qa…), HUD skeleton (Cash, ⛏️) | Code | In progress |
 | **M1 Core loop** | `feature/world-greybox` | Hub, camps, 3-zone mine, gate walls; stud texture; greybox | Studio MCP | — |
 | | `feature/mine-skill-training` | Training node, node upgrades, walk speed scaling with Mine Skill, zone gate checks | Code | — |
 | | `feature/geode-mining` | Shared spawn points, 2-min respawn waves, click mining + chips, carry one geode, weight slowdown | Code + Studio | — |
