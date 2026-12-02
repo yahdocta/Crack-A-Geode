@@ -26,7 +26,7 @@ Gameplay first with greybox/placeholder visuals; art comes in M4.
 
 ## Blockers
 - [x] **Publish the place** — published as "Crack A Geode" (placeId 80824331054548).
-- [ ] **Game Settings → Security → Enable Studio Access to API Services** after publishing.
+- [x] **Experience Settings → Security → Enable Studio Access to API Services** (newer Studio calls Game Settings "Experience Settings").
 - [ ] **Open Cloud API key** — needed for M3 products/passes and M4 asset uploads.
 - [ ] **Blender MCP** — install add-on + add server to Claude Code MCP config (before M4).
 
