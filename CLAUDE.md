@@ -8,7 +8,9 @@ identity — never copy another game's names, art, UI layouts or levels.
 - Game design (source of truth for decisions): [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)
 - Art style: [docs/ART_STYLE.md](docs/ART_STYLE.md)
 - Roadmap, milestone status and blockers: [docs/ROADMAP.md](docs/ROADMAP.md) — keep the Status column updated
-- Feature workflow: `.claude/skills/feature-workflow/SKILL.md` (invoke for every feature/issue)
+- Feature workflow: `.claude/skills/feature-workflow/SKILL.md` (invoke for every feature/issue). Main Claude acts
+  as **manager**: grills, splits, then delegates each slice to an `implementer` agent + its own `reviewer` agent,
+  with one `merger` agent at the end. The manager does not write feature code itself.
 - Asset pipeline: `.claude/skills/lowpoly-asset/SKILL.md`
 
 ## Tooling
