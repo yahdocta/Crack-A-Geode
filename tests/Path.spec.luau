@@ -51,6 +51,18 @@ T.describe("Signal", function()
 	s:Fire(3)
 	T.eq(table.concat(got, ","), "1,once1,2")
 	T.eq(c.Connected, false)
+
+	-- An erroring handler must not stop later handlers or the caller of Fire.
+	local s2 = Signal.new()
+	local reached = false
+	s2:Connect(function()
+		error("boom (expected in test)")
+	end)
+	s2:Connect(function()
+		reached = true
+	end)
+	T.ok(pcall(s2.Fire, s2), "Fire does not throw")
+	T.ok(reached, "later handler still runs")
 end)
 
 return T.finish()

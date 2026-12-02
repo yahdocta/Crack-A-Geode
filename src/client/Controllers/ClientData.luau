@@ -4,6 +4,7 @@
 --   ClientData.waitForReady()          yields until the first snapshot arrived
 --   ClientData.isReady()
 --   ClientData.get({"Cash"})           current value (tables are returned as copies)
+--   ClientData.getData()               typed copy of the whole PlayerData, or nil before the snapshot
 --   ClientData.observe(path, fn)       fn(value) now (if ready) and whenever that path, a parent or a child changes;
 --                                      returns a disconnect function. Ideal for Fusion: observe → Value:set().
 --   ClientData.Changed                 Signal (path, value) for every applied change; path {} = full snapshot
@@ -14,6 +15,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local DataConfig = require(Shared.Config.Data)
 local Path = require(Shared.Util.Path)
 local Remotes = require(Shared.Remotes)
 local Signal = require(Shared.Util.Signal)
@@ -82,6 +84,10 @@ end
 
 function ClientData.get(path: Path.Path): any
 	return read(path)
+end
+
+function ClientData.getData(): DataConfig.PlayerData?
+	return read({}) :: DataConfig.PlayerData?
 end
 
 function ClientData.observe(path: Path.Path, callback: (any) -> ()): () -> ()

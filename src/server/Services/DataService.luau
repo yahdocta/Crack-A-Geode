@@ -25,6 +25,7 @@ type SignalLike<T...> = { Connect: (self: any, listener: (T...) -> ()) -> any }
 type Profile = {
 	Data: PlayerData,
 	OnSave: SignalLike<()>,
+	OnLastSave: SignalLike<"Manual" | "External" | "Shutdown">,
 	OnSessionEnd: SignalLike<()>,
 	IsActive: (self: Profile) -> boolean,
 	Reconcile: (self: Profile) -> (),
@@ -84,8 +85,11 @@ local function accrueTimePlayed(player: Player, profile: Profile)
 		return
 	end
 	local stats = profile.Data.Stats
-	stats.TimePlayed += now - last
-	replicate(player, { "Stats", "TimePlayed" }, stats.TimePlayed)
+	local old = stats.TimePlayed
+	stats.TimePlayed = old + (now - last)
+	local path = { "Stats", "TimePlayed" }
+	replicate(player, path, stats.TimePlayed)
+	DataService.Changed:Fire(player, path, stats.TimePlayed, old)
 end
 
 local function cleanup(player: Player)
@@ -118,9 +122,17 @@ local function onPlayerAdded(player: Player)
 	profile:Reconcile()
 	migrate(profile.Data)
 
+	-- Only kick when the session was ended externally (e.g. another server took the lock), not when we ended it
+	-- ourselves (player leaving, reset of the server, shutdown).
+	local endedByUs = false
+	profile.OnLastSave:Connect(function(reason: string)
+		if reason ~= "External" then
+			endedByUs = true
+		end
+	end)
 	profile.OnSessionEnd:Connect(function()
 		cleanup(player)
-		if player.Parent == Players then
+		if not endedByUs and not ProfileStore.IsClosing and player.Parent == Players then
 			player:Kick(DataConfig.KICK_SESSION_ENDED)
 		end
 	end)
@@ -136,10 +148,11 @@ local function onPlayerAdded(player: Player)
 
 	profiles[player] = profile
 	timeMarks[player] = os.time()
-	DataService.ProfileLoaded:Fire(player, profile.Data)
+	-- Snapshot first, so a failing ProfileLoaded listener can never leave the client waiting.
 	if snapshotRequested[player] then
 		sendSnapshot(player, profile)
 	end
+	DataService.ProfileLoaded:Fire(player, profile.Data)
 end
 
 local function onPlayerRemoving(player: Player)
@@ -236,6 +249,9 @@ end
 
 function DataService.start()
 	Remotes.DataRequestSnapshot:onServerEvent(function(player: Player)
+		if player.Parent ~= Players then
+			return -- arrived after PlayerRemoving cleanup; don't leak snapshotRequested
+		end
 		if synced[player] then
 			return -- already has it; ignore repeats (no client-triggered resend spam)
 		end

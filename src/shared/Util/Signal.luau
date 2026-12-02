@@ -1,5 +1,6 @@
 --!strict
--- Minimal typed signal. Handlers run synchronously in connection order (errors propagate to the caller of fire).
+-- Minimal typed signal. Each handler runs in its own thread via task.spawn (in connection order, synchronously
+-- until it yields), so an erroring handler never breaks the code that fired the signal or other handlers.
 
 export type Connection = {
 	Connected: boolean,
@@ -18,6 +19,18 @@ type Handler = {
 	fn: (...any) -> (),
 	connection: Connection,
 }
+
+-- task.spawn in Roblox; plain coroutines under Lune (no `task` global there) so the Lune specs can run this module.
+local spawnHandler: (fn: (...any) -> (), ...any) -> () = if task
+	then function(fn, ...)
+		task.spawn(fn, ...)
+	end
+	else function(fn, ...)
+		local ok, err = coroutine.resume(coroutine.create(fn), ...)
+		if not ok then
+			print(`[Signal] handler error: {err}`)
+		end
+	end
 
 local Signal = {}
 
@@ -65,7 +78,7 @@ function Signal.new<T...>(): Signal<T...>
 		local snapshot = table.clone(handlers)
 		for _, entry in snapshot do
 			if entry.connection.Connected then
-				entry.fn(...)
+				spawnHandler(entry.fn, ...)
 			end
 		end
 	end

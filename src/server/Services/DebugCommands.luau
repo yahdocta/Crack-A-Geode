@@ -46,7 +46,10 @@ function DebugCommands.isAuthorized(player: Player): boolean
 			local ok, info = pcall(function()
 				return GroupService:GetGroupInfoAsync(game.CreatorId)
 			end)
-			allowed = ok and type(info) == "table" and info.Owner ~= nil and info.Owner.Id == player.UserId
+			if not ok then
+				return false -- transient failure: don't cache, retry on the next command
+			end
+			allowed = type(info) == "table" and info.Owner ~= nil and info.Owner.Id == player.UserId
 		end
 	end
 	authCache[player] = allowed
@@ -114,6 +117,7 @@ local function setupTextChatCommands()
 		local command = Instance.new("TextChatCommand")
 		command.Name = `Debug_{name}`
 		command.PrimaryAlias = `/{name}`
+		command.AutocompleteVisible = false -- commands replicate to every client; don't advertise them
 		command.Triggered:Connect(function(source: TextSource, text: string)
 			local player = Players:GetPlayerByUserId(source.UserId)
 			if player then
