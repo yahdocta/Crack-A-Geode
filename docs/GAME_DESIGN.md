@@ -60,6 +60,23 @@ Genre reference: "steal an egg"-style carry-back loop (see Genre notes at bottom
 Gate = barrier wall showing the required ⛏️ value; pickaxe bounces off if too low.
 Later: Magma Depths, Frozen Hollow, The Core.
 
+## World layout (decided in world-greybox grill)
+- **8 players per server → 8 camps.** Central **Hub** (neutral spawn, shop/feature stands: Pickaxes, Sell, Rebirth,
+  Index, Group Chest) with the 8 camps in a **ring** around it (all camps roughly equidistant from the mine).
+- **Mine entrance** = an open pit in the middle of the hub under a big "⛏️ MINE" arch; a ramp leads **down** into
+  Zone 1. Zones chain deeper: Quarry → gate ⛏️10,000 → Copper Tunnels → gate ⛏️100,000 → Crystal Caverns.
+  Caverns/tunnels are wide enough to pass other players, with **side pockets** where geode spawns sit.
+- **Run length** (base walk speed 16 studs/s) from the deepest spot of a zone back to a camp: Zone 1 ~15 s
+  (~240 studs), Zone 2 ~30 s (~480), Zone 3 ~45 s (~720), ±15%.
+- Geode spawn points per zone: 8 / 10 / 12.
+- Greybox built from anchored **Parts** (chunky blocks/wedges, no Terrain). Built surfaces (hub plaza, camp plots,
+  pedestals, gate frames) use the Roblox **stud** surface; cave rock uses the zone palettes from ART_STYLE with zone
+  lighting (Quarry lanterns, copper/teal ore glow, neon crystal clusters). Hub and camps stay bright and readable.
+- Each camp: plot with 20 pedestal slots (6 active by default), a training-node spot, a camp spawn pad and an owner
+  sign. Gates are solid translucent barriers for now (per-player passing comes with mine-skill-training).
+- Reproducible from git: `studio/WorldBuilder.luau` builds `Workspace.World`; numbers and the tag/attribute
+  contract live in `src/shared/Config/WorldConfig.luau`.
+
 ## Threat: per-player collapse
 - Player vs mine only — **no PvP stealing**.
 - Mining a geode free **starts a collapse for that player only** (server timer; falling rocks/shake rendered on
