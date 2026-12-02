@@ -1,0 +1,4 @@
+# Keep LF everywhere so StyLua (line_endings = Unix) passes on Windows clones with core.autocrlf=true.
+* text=auto eol=lf
+*.rbxl binary
+*.rbxm binary

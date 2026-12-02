@@ -92,6 +92,20 @@ Later: Magma Depths, Frozen Hollow, The Core.
 - HUD: Cash, Mine Skill (⛏️ + number), Rebirth, Shop, Pickaxes, Index (if added).
 - Collapse warning: big "RUN!" style prompt + countdown while carrying.
 
+## Tech stack (decided in core-framework grill)
+- **Persistence:** ProfileStore (MadStudioRoblox, Wally `lm-loleris/profilestore`), session-locked profiles,
+  template reconcile on load. Studio without DataStore access falls back to ProfileStore's mock store (no saves).
+- **UI:** Fusion 0.3 (Wally `elttob/fusion`).
+- **Numbers:** plain Luau numbers (doubles) + `Shared.Util.FormatNumber` (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc…,
+  scientific beyond the suffix list). Suffixes in `Config/Numbers`.
+- **Networking:** plain RemoteEvents/RemoteFunctions declared only in `Shared.Remotes` (typed wrappers; server
+  creates them, clients wait).
+- **Client data sync:** snapshot + delta. Client requests its snapshot once; afterwards every server-side data
+  mutation sends `{path, value}`. Client keeps a read-only replica (`ClientData.get/observe`) for the UI.
+- **Leaderstats:** Cash and ⛏️ Mine Skill as abbreviated text.
+- **Debug commands:** `/cash <n>`, `/skill <n>`, `/resetdata` — Studio, place owner and a config allowlist only,
+  authorized on the server.
+
 ## Genre notes (research, Dec 2026)
 - Reference game gates biomes by Speed thresholds that scale 900 → 10K → 40K → 170K → 700K → 2.5M → 17M → 700M;
   egg weight slows players ~20%+, so players keep a buffer above the gate.
