@@ -10,7 +10,7 @@ Gameplay first with greybox/placeholder visuals; art comes in M4.
 | Milestone | Branch | Scope | Tools | Status |
 |---|---|---|---|---|
 | **M0 Foundation** | `feature/core-framework` | ProfileStore persistence, Remotes module, config modules, FormatNumber, snapshot+delta ClientData, leaderstats, debug cmds (`-data`); Fusion bubbly HUD + window registry (`-hud`) | Code | Done (merged ab372b4) |
-| **M1 Core loop** | `feature/world-greybox` | Hub, camps, 3-zone mine, gate walls; stud texture; greybox | Studio MCP | — |
+| **M1 Core loop** | `feature/world-greybox` | Hub, camps, 3-zone mine, gate walls; stud texture; greybox | Studio MCP | In progress (slice 1 `feature/world-greybox-build`: builder + WorldConfig) |
 | | `feature/mine-skill-training` | Training node, node upgrades, walk speed scaling with Mine Skill, zone gate checks | Code | — |
 | | `feature/geode-mining` | Shared spawn points, 2-min respawn waves, click mining + chips, carry one geode, weight slowdown | Code + Studio | — |
 | | `feature/camp-pedestals` | Place geode, floating crack timer, crystal reveal, cash + ⛏️ income, plot upgrades (6 → 20 pedestals) | Code | — |
