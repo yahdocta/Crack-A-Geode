@@ -7,6 +7,7 @@ identity — never copy another game's names, art, UI layouts or levels.
 
 - Game design (source of truth for decisions): [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)
 - Art style: [docs/ART_STYLE.md](docs/ART_STYLE.md)
+- Roadmap, milestone status and blockers: [docs/ROADMAP.md](docs/ROADMAP.md) — keep the Status column updated
 - Feature workflow: `.claude/skills/feature-workflow/SKILL.md` (invoke for every feature/issue)
 - Asset pipeline: `.claude/skills/lowpoly-asset/SKILL.md`
 
