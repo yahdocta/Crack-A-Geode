@@ -1,51 +1,106 @@
 # Crack A Geode — Game Design
 
 Status: pre-production. Decisions below are locked unless marked **OPEN**.
+Genre reference: "steal an egg"-style carry-back loop (see Genre notes at bottom). Own identity, no copying.
 
 ## Core loop
-1. Spawn at your **Camp** (personal base plot near the mine entrance).
+1. Spawn at your **Camp** (personal plot near the mine entrance).
 2. Descend into the **shared mine** (one mine per server, all players).
-3. Find geodes embedded in rock walls; **click repeatedly** to mine them (rock chips fly off each hit).
-4. **Carry one geode at a time** back to camp. Heavier/rarer geodes slow your walk speed.
-5. Place it on a pedestal: a **floating text timer** counts down, then it cracks open revealing a crystal.
-6. Crystals sit in camp and generate **cash/sec** and **passive Mine Skill/sec**.
-7. Spend cash on upgrades; Mine Skill unlocks deeper zones → rarer geodes.
+3. Find a geode in the rock; **click repeatedly** to mine it (rock chips fly off each hit).
+   Clicks required scale **up with rarity** and **down with Mine Skill**.
+4. The moment the geode comes free, **your personal collapse starts** (see Collapse).
+5. **Carry one geode at a time** back to camp. Heavier/rarer geodes slow your walk speed.
+6. Place it on a pedestal: a **floating text timer** counts down, then it cracks open revealing a crystal.
+7. Crystals sit in camp and generate **cash/sec** and **passive Mine Skill/sec**.
+8. Spend cash on Mine Skill multipliers (pickaxes), training upgrades and plot upgrades.
+9. Mine Skill unlocks deeper zones → rarer geodes → bigger numbers.
 
-## Mine Skill (the "number go up")
-- Displayed as a pickaxe icon + number.
-- Sources:
-  - **Training:** hit a practice node (rock node) over and over, like a treadmill. Each hit = +Mine Skill.
-  - **Passive:** crystals in camp generate Mine Skill over time.
-- Uses: gates zones (barrier walls show required ⛏️ value; pickaxe bounces off if too low).
-  **OPEN:** does Mine Skill also affect clicks-per-geode / mining speed?
+## Currencies
+- **Cash ($):** from crystals (per second). Spent on pickaxes, training node upgrades, plot upgrades.
+- **Mine Skill (⛏️ + number):** from training node hits + crystal passive income. Gates zones, reduces clicks.
+  Huge-number scale (thousands → millions → billions), abbreviated (1.2K, 3.4M, 5.6B, T, Qa...).
+
+## Mine Skill training (treadmill equivalent)
+- A **training node** at camp: hit it over and over, each hit = +Mine Skill × multipliers.
+- Node can be upgraded with cash (more skill per hit), separate from pickaxes.
+
+## Pickaxes (trail equivalent)
+- Bought with cash in a Pickaxe Shop; equip one at a time. Each = a **Mine Skill multiplier** + distinct look.
+- Low-poly Blender models, escalating rarity / flashiness. Count and price curve: **OPEN** (genre: ~11 tiers,
+  $500 → $100T, multipliers x2 → x10K).
+
+## Geodes & rarity
+| Tier | Color (CS-style) | Hex |
+|---|---|---|
+| Common | grey-blue | #B0C3D9 |
+| Uncommon | light blue | #5E98D9 |
+| Rare | blue | #4B69FF |
+| Epic | purple | #8847FF |
+| Legendary | pink | #D32CE6 |
+| Mythic | red | #EB4B4B |
+| Secret | gold | #E4AE39 |
+
+- Secret geodes are ultra-rare; finding one is announced in server chat.
+
+- **Each zone has 3–4 custom geode models**, assigned by rarity band; crystal interior uses rarity color.
+  Draft bands: model A = Common/Uncommon, B = Rare/Epic, C = Legendary/Mythic, D = Secret (v1: 12 models).
+- Crack timers (may retune later): Common 1m · Uncommon 3m · Rare 10m · Epic 30m · Legendary 1h · Mythic 3h ·
+  Secret: **OPEN** (draft 6h).
+
+## Camp / plot
+- Starts with **6 pedestals**. **Plot upgrades** (cash) add pedestals, up to **20**.
+- Contains: pedestals, training node. Shops live in the **central hub** at spawn.
 
 ## Zones (v1 = 3)
-| # | Zone | Gate |
+| # | Zone (working name) | Gate |
 |---|---|---|
-| 1 | Quarry (working name) | none |
-| 2 | Copper Tunnels (working name) | ⛏️ OPEN |
-| 3 | Crystal Caverns (working name) | ⛏️ OPEN |
+| 1 | Quarry | none |
+| 2 | Copper Tunnels | ⛏️ 10,000 |
+| 3 | Crystal Caverns | ⛏️ 100,000 |
+Gate = barrier wall showing the required ⛏️ value; pickaxe bounces off if too low.
 Later: Magma Depths, Frozen Hollow, The Core.
 
-## Threat: Cave collapse
+## Threat: per-player collapse
 - Player vs mine only — **no PvP stealing**.
-- **OPEN:** trigger (per-zone stability meter vs timed vs random), warning signs, penalty (lose carried geode?
-  respawn at camp?), how tunnels reset.
+- Mining a geode free **starts a collapse for that player only** (server timer; falling rocks/shake rendered on
+  that player's client). Escape the mine before it ends.
+- **Escape time scales with Mine Skill** relative to the zone (like the genre's Speed vs biome threshold): barely
+  meeting a zone's gate = tight escape; well above it = comfortable. Heavier geodes slow you, so rarer = riskier.
+- Fail → lose the geode, get **flung out of the mine back to spawn**.
+- Collapse resets once the player exits the mine.
+
+## Movement
+- **Walk speed scales with Mine Skill** (diminishing curve with a cap) so long runs back stay fun.
+- Carried geode applies a weight slowdown by rarity.
+
+## Geode spawns
+- **Shared**: all players race for the same geodes at fixed spawn points.
+- **Respawn in waves every 2 minutes** (all empty spawn points refill; rarity rolled per point, weighted by zone).
+- Wave countdown visible in the HUD / at the mine entrance.
 
 ## Rebirth
-- Resets progress in exchange for a permanent **cash multiplier**.
-- **OPEN:** what resets, cost curve, multiplier per rebirth.
+- Resets **everything except game passes** (cash, Mine Skill, crystals, pickaxes, plot upgrades).
+- Grants a permanent, stacking **cash multiplier**. Cost curve / multiplier: **OPEN**.
 
-## Monetization (genre standard)
-**OPEN:** final list. Candidate set: 2x Cash pass, 2x Mine Skill pass, VIP, extra pedestal slots, faster crack
-timer, auto-train, cash packs (dev products), instant-crack (dev product), luck boost, starter pack.
+## Monetization (approved set)
+- Game passes: **2x Cash**, **2x Mine Skill**, **VIP**, **Auto-Train**, **Extra Pedestals**, **Faster Crack**.
+- Dev products: **Cash packs**, **Instant Crack** (one geode), **Crack All**, **Luck Boost** (timed).
+- Genre price reference: 2x passes ~399–467 R$, instant hatch ~9 R$, skip-all ~160 R$.
 
 ## UI
-- Very poppy and bubbly: big rounded buttons, thick outlines, bouncy tween animations, bright saturated colors.
-- HUD: Cash, Mine Skill (⛏️ + number), Rebirth button, Shop button.
+- Very poppy and bubbly: big rounded buttons, thick outlines, bouncy tweens, bright saturated colors.
+- HUD: Cash, Mine Skill (⛏️ + number), Rebirth, Shop, Pickaxes, Index (if added).
+- Collapse warning: big "RUN!" style prompt + countdown while carrying.
 
-## Open questions backlog
-- Rarity tiers and weights per zone; crystal value curve.
-- Economy numbers (upgrade costs, income rates, crack timers).
-- Pedestal count / camp expansion.
-- Data persistence library choice.
+## Genre notes (research, Dec 2026)
+- Reference game gates biomes by Speed thresholds that scale 900 → 10K → 40K → 170K → 700K → 2.5M → 17M → 700M;
+  egg weight slows players ~20%+, so players keep a buffer above the gate.
+- Pets earn $1/s at the start → billions/s at the end. Rare eggs take hours to hatch.
+- Treadmill (unlocked by a base upgrade) is the unlimited free stat source; trails are flat multipliers on it.
+- Extras common in the genre: pet Index with discovery rewards, Equip Best, Sell stand, Fuse 3 duplicates,
+  size/mutation variants, offline earnings, group-join reward chest, chat announcement for secret spawns.
+
+## v1 extras (decided by Claude, user delegated)
+- In v1: **Index** (per-zone collection with discovery rewards), **Equip Best**, **Sell crystals** (hub stand),
+  **Offline earnings** (capped), **Group reward chest**, **Secret-find chat announcement**.
+- Later: Fuse 3 duplicates, size/shiny mutations, trading.

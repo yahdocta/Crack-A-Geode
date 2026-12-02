@@ -29,8 +29,12 @@
 | Copper Tunnels | rust brown | copper orange, teal patina |
 | Crystal Caverns | deep indigo | cyan, magenta glow |
 
-## Rarity colors (draft)
-Common grey · Uncommon green · Rare blue · Epic purple · Legendary gold · Mythic rainbow/pink.
+## Rarity colors (CS-style skin tiers)
+Common #B0C3D9 · Uncommon #5E98D9 · Rare #4B69FF · Epic #8847FF · Legendary #D32CE6 · Mythic #EB4B4B ·
+(Secret, if added) #E4AE39. Source of truth: `docs/GAME_DESIGN.md`.
+
+## Per-zone geodes
+Every zone has its own geode models matching its rock palette; crystal interiors use the rarity color.
 
 ## UI style
 Poppy and bubbly: rounded corners (UICorner large radius), thick dark UIStroke outlines, bold cartoon font
