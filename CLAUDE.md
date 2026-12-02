@@ -16,6 +16,12 @@ identity — never copy another game's names, art, UI layouts or levels.
 ## Tooling
 - Rojo 7.7.1 via Rokit (`rokit.toml`). Binaries live in `~/.rokit/bin` — that folder is NOT on PATH in Claude's
   shell, so call `~/.rokit/bin/rojo.exe`, `~/.rokit/bin/selene.exe`, `~/.rokit/bin/stylua.exe` directly.
+- Packages via Wally (`wally.toml`): **run `~/.rokit/bin/wally.exe install` after cloning** (and after changing
+  `wally.toml`) — `Packages/` and `ServerPackages/` are gitignored and `rojo build/serve` needs them.
+  Fusion → `ReplicatedStorage.Packages.Fusion`; ProfileStore → `ServerScriptService.ServerPackages.ProfileStore`.
+- Tests (pure modules, Lune): `~/.rokit/bin/lune.exe run tests/run.luau ~/.rokit/bin/lune.exe` (runs every
+  `tests/*.spec.luau`), or one spec: `~/.rokit/bin/lune.exe run tests/FormatNumber.spec.luau`. Modules tested this
+  way use relative string requires (`require("../Config/Numbers")`), which work in both Roblox and Lune.
 - `rojo serve` → Studio Rojo plugin connects to localhost:34872.
 - Lint: `~/.rokit/bin/selene.exe src` · Format: `~/.rokit/bin/stylua.exe src`
 - MCP: Roblox Studio MCP (place must be open in Studio). Blender MCP: not yet installed.
@@ -26,6 +32,13 @@ identity — never copy another game's names, art, UI layouts or levels.
 | `src/server` | ServerScriptService.Server |
 | `src/client` | StarterPlayer.StarterPlayerScripts.Client |
 | `src/shared` | ReplicatedStorage.Shared |
+| `Packages` (Wally) | ReplicatedStorage.Packages |
+| `ServerPackages` (Wally) | ServerScriptService.ServerPackages |
+
+- Server services live in `src/server/Services/` (each exposes `start()`); `src/server/init.server.luau` starts
+  them in order. Client controllers live in `src/client/Controllers/`, started by `src/client/init.client.luau`.
+- Player data: `DataService` (server) is the only writer — `set/increment/reset` replicate deltas; the client reads
+  via `ClientData.get/observe`. Template and store name in `src/shared/Config/Data.luau`.
 
 Workspace geometry (mine, camps, lighting) lives in the place file, NOT in Rojo. Build/modify it through the Studio
 MCP and describe what was built in the PR/merge notes, since git can't diff it.
