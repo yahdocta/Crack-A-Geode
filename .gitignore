@@ -2,3 +2,6 @@
 *.rbxlx.lock
 sourcemap.json
 roblox.yml
+# Wally packages — restore with `~/.rokit/bin/wally.exe install`
+Packages/
+ServerPackages/
